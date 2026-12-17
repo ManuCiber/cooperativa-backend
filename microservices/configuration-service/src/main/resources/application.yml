@@ -19,5 +19,5 @@ eureka:
 
 configuration:
   admin:
-    username: ${CONFIGURATION_ADMIN_USERNAME}
-    password: ${CONFIGURATION_ADMIN_PASSWORD}
+    username: ${CONFIG_ADMIN_USERNAME}
+    password: ${CONFIG_ADMIN_PASSWORD}
