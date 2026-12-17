@@ -28,27 +28,27 @@ spring:
                 max-age: 3600
           routes:
             - id: socio-service
-              uri: lb://SOCIO-SERVICE
+              uri: ${SOCIO_SERVICE_URI:lb://SOCIO-SERVICE}
               predicates:
                 - Path=/api/socios,/api/socios/**
             - id: directiva-service
-              uri: lb://SOCIO-SERVICE
+              uri: ${SOCIO_SERVICE_URI:lb://SOCIO-SERVICE}
               predicates:
                 - Path=/api/directivas,/api/directivas/**
             - id: cuentas-service
-              uri: lb://CUENTAS-SERVICE
+              uri: ${CUENTAS_SERVICE_URI:lb://CUENTAS-SERVICE}
               predicates:
                 - Path=/api/cuentas,/api/cuentas/**,/api/aportaciones,/api/aportaciones/**,/api/transacciones,/api/transacciones/**,/api/ahorros-programados,/api/ahorros-programados/**
             - id: prestamo-service
-              uri: lb://PRESTAMO-SERVICE
+              uri: ${PRESTAMO_SERVICE_URI:lb://PRESTAMO-SERVICE}
               predicates:
                 - Path=/api/prestamos,/api/prestamos/**,/api/productos-financieros,/api/productos-financieros/**,/api/garantias,/api/garantias/**,/api/pago-prestamo,/api/pago-prestamo/**
             - id: usuarios-service
-              uri: lb://USUARIOS-SERVICE
+              uri: ${USUARIOS_SERVICE_URI:lb://USUARIOS-SERVICE}
               predicates:
                 - Path=/api/empleados,/api/empleados/**
             - id: configuration-service
-              uri: lb://CONFIGURATION-SERVICE
+              uri: ${CONFIGURATION_SERVICE_URI:lb://CONFIGURATION-SERVICE}
               predicates:
                 - Path=/api/v1/configuracion,/api/v1/configuracion/**
 
