@@ -75,14 +75,20 @@ jobs:
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
 
       - name: Configurar credenciales de GHCR en Container App (solo si usas paquetes privados)
-        if: ${{ secrets.GHCR_READ_TOKEN != '' }}
+        env:
+          GHCR_READ_TOKEN: ${{ secrets.GHCR_READ_TOKEN }}
         run: |
-          az containerapp registry set \
-            --name ${{ matrix.service.name }} \
-            --resource-group ${{ env.RESOURCE_GROUP }} \
-            --server ghcr.io \
-            --username ${{ github.repository_owner }} \
-            --password "${{ secrets.GHCR_READ_TOKEN }}"
+          az config set extension.use_dynamic_install=yes_without_prompt
+          if [ -n "$GHCR_READ_TOKEN" ]; then
+            az containerapp registry set \
+              --name ${{ matrix.service.name }} \
+              --resource-group ${{ env.RESOURCE_GROUP }} \
+              --server ghcr.io \
+              --username ${{ github.repository_owner }} \
+              --password "$GHCR_READ_TOKEN"
+          else
+            echo "GHCR_READ_TOKEN no definido; se omite configuración de credenciales privadas."
+          fi
 
       - name: Desplegar nueva imagen en Azure Container App
         run: |
